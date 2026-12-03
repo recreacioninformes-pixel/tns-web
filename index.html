@@ -49,12 +49,12 @@ nav .brand img{height:54px;width:auto;display:block}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-.hero picture img{transform:scale(1.06);transition:transform 2.4s var(--out)}
-.ready .hero picture img{transform:none}
+.hero picture img{transform:scale(1.12);transition:transform 2.8s cubic-bezier(.16,1,.3,1)}
+.ready .hero picture img{transform:scale(1.02)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,15,13,.92) 0%,rgba(16,15,13,.66) 46%,rgba(16,15,13,.18) 100%),linear-gradient(180deg,rgba(16,15,13,.5) 0%,rgba(16,15,13,0) 22%,rgba(16,15,13,0) 60%,var(--d) 100%)}
 .hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:clamp(48px,7vw,88px);width:100%}
 .ia{position:absolute;right:16px;bottom:16px;z-index:2;font-size:12px;color:var(--c2);background:rgba(16,15,13,.66);padding:5px 10px;border-radius:2px}
-.hlogo{width:min(300px,64vw);height:auto;display:block;margin-bottom:34px;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.175,1) .15s}
+.hlogo{width:min(270px,58vw);height:auto;display:block;margin-bottom:30px;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.175,1) .15s}
 .ready .hlogo{clip-path:inset(0 0 0 0)}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--g);color:var(--g2);font:700 12px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:rgba(16,15,13,.5)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:pulse 1.8s ease-in-out infinite}
@@ -128,7 +128,7 @@ form .btn{width:100%;background:var(--d);color:var(--c)}
 /* ubicación */
 .loc .wrap>div:first-child{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .addr{font:800 clamp(40px,7vw,92px)/.98 Montserrat,sans-serif;letter-spacing:-.035em;color:#fff}
-.addr span{color:var(--g)}
+.addr .ln>span{color:#fff}.addr .gold{color:var(--g)}
 .map{margin-top:40px;height:420px;background:var(--d2);border:1px solid var(--line);filter:grayscale(.35) contrast(1.05)}
 .map iframe{width:100%;height:100%;border:0;display:block}
 /* footer */
@@ -147,6 +147,65 @@ dialog[open] .lbi{animation:lbin .25s var(--out)}
 .lbbar button{min-height:44px;min-width:44px;padding:0 14px;border:0;background:rgba(243,238,229,.14);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer;border-radius:2px}
 .wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);transition:transform .16s var(--out)}
 .wa:active{transform:scale(.94)}.wa svg{width:29px;height:29px;fill:#fff}
+/* ---------- animaciones ---------- */
+.split .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.split .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.hero .split .ln:nth-child(1)>span{transition-delay:.55s}.hero .split .ln:nth-child(2)>span{transition-delay:.68s}.hero .split .ln:nth-child(3)>span{transition-delay:.81s}
+.ready .hero .split .ln>span{transform:none}
+.addr.split .ln{display:inline-block}
+.addr .ln:nth-child(2)>span{transition-delay:.12s}
+.addr.in .ln>span{transform:none}
+.hx{opacity:0;transform:translateY(14px);transition:opacity .9s var(--out) var(--d,0s),transform .9s var(--out) var(--d,0s)}
+.ready .hx{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .9s var(--out),transform .9s var(--out),filter .9s var(--out)}
+.rv.in{opacity:1;transform:none;filter:none}
+.stag>*{opacity:0;transform:translateY(26px);transition:opacity .9s var(--out),transform .9s var(--out),border-color .3s ease,box-shadow .3s ease,background-color .3s ease}
+.stag.in>*{opacity:1;transform:none}
+.stag.in>*:nth-child(2){transition-delay:.1s,.1s,0s,0s,0s}.stag.in>*:nth-child(3){transition-delay:.2s,.2s,0s,0s,0s}.stag.in>*:nth-child(4){transition-delay:.3s,.3s,0s,0s,0s}.stag.in>*:nth-child(5){transition-delay:.4s,.4s,0s,0s,0s}.stag.in>*:nth-child(6){transition-delay:.5s,.5s,0s,0s,0s}
+/* línea dorada que se dibuja */
+.verbs{border-top:0;position:relative}
+.verbs::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--g),rgba(201,161,94,.15));transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.77,0,.175,1)}
+.verbs.in::before{transform:none}
+/* galería: barrido */
+.gal.stag>*{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.77,0,.175,1)}
+.gal.stag.in>*{clip-path:inset(0 0 0 0)}
+.gal.stag.in>*:nth-child(2){transition-delay:.12s}.gal.stag.in>*:nth-child(3){transition-delay:.24s}
+.gal img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.gal.in img{transform:scale(1)}
+/* íconos que se dibujan */
+.inc svg *{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset 1.6s var(--out) .25s}
+.inc.in svg *{stroke-dashoffset:0}
+.inc>div{position:relative;transition:background-color .35s ease}
+.inc>div::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+/* tarjetas */
+.plan{transition:transform .5s var(--out),box-shadow .5s var(--out),border-color .3s ease}
+/* brillo en botón dorado */
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 2.2s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+/* subrayado del menú */
+.nl a:not(.btn){position:relative}
+.nl a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--out)}
+/* indicador de scroll */
+.scrollhint{position:absolute;left:50%;bottom:24px;z-index:2;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(243,238,229,.45);border-radius:14px;opacity:0;transition:opacity .8s ease 1.8s}
+.ready .scrollhint{opacity:1}
+.scrollhint span{position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--g);animation:sh 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes sh{0%{transform:translateY(0);opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+/* cinta de profesiones */
+.marq{display:flex;overflow:hidden;margin-top:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .para{margin:0;flex:none;flex-wrap:nowrap;padding-right:10px;animation:marq 38s linear infinite}
+.marq:hover .para{animation-play-state:paused}
+.marq li{white-space:nowrap}
+@keyframes marq{to{transform:translateX(-100%)}}
+/* parallax */
+.hero picture{will-change:transform}
+@media (hover:hover) and (pointer:fine){
+ .nl a:not(.btn):hover::after{transform:none;transform-origin:left}
+ .plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,161,94,.55)}
+ .plan.main:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px var(--g)}
+ .inc>div:hover{background:var(--d2)}.inc>div:hover::after{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.split .ln>span,.hx,.rv,.stag>*,.gal.stag>*{transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}.inc svg *{stroke-dashoffset:0}.verbs::before{transform:none}.marq .para{animation:none}.scrollhint{display:none}}
 @media (max-width:900px){.nl a:not(.btn){display:none}.concept .wrap:first-child,.fund .wrap{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.hero::after{background:linear-gradient(180deg,rgba(16,15,13,.55) 0%,rgba(16,15,13,.78) 45%,var(--d) 100%)}.verbs{grid-template-columns:minmax(0,1fr)}.verb,.verb+.verb{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}.gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal button:first-child{grid-column:1/-1;aspect-ratio:4/3}.inc{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.cta .btn{width:100%}nav .brand img{height:38px}.map{height:320px}.ia{bottom:auto;top:88px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}html{scroll-behavior:auto}.hlogo{clip-path:none}}
@@ -163,38 +222,39 @@ dialog[open] .lbi{animation:lbin .25s var(--out)}
 <header class="hero" id="inicio">
   <picture><source media="(max-width:640px)" srcset="img/m/tns-render-2.jpg"><img src="img/tns-render-2.jpg" alt="Lounge y escritorios compartidos de The Network Society" fetchpriority="high"></picture>
   <span class="ia">Imagen ilustrativa generada con IA</span>
+  <a class="scrollhint" href="#concepto" aria-label="Bajar al concepto"><span></span></a>
   <div class="wrap">
     <img class="hlogo" src="img/tns-logo-blanco.svg" alt="The Network Society by JEGAR" width="300" height="190">
-    <div data-enter>
-      <span class="pill"><i></i>Preventa · miembros fundadores</span>
-      <h1>Oficinas privadas y club de negocios <span class="gold">en León</span></h1>
-      <p class="lead">Un business lounge para brokers y empresarios donde no solo vienes a trabajar: vienes a conocer a la gente con la que vas a cerrar tu próximo negocio.</p>
-      <div class="cta">
-        <a class="btn" href="#fundador">Quiero ser miembro fundador</a>
+    <div>
+      <span class="pill hx" style="--d:.45s"><i></i>Preventa · miembros fundadores</span>
+      <h1 class="split" aria-label="Oficinas privadas y club de negocios en León"><span class="ln" aria-hidden="true"><span>Oficinas privadas</span></span><span class="ln" aria-hidden="true"><span>y club de negocios</span></span><span class="ln" aria-hidden="true"><span class="gold">en León</span></span></h1>
+      <p class="lead hx" style="--d:1.05s">Un business lounge para brokers y empresarios donde no solo vienes a trabajar: vienes a conocer a la gente con la que vas a cerrar tu próximo negocio.</p>
+      <div class="cta hx" style="--d:1.2s">
+        <a class="btn shine" href="#fundador">Quiero ser miembro fundador</a>
         <a class="btn ghost" data-wa="visita" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Agendar una visita</a>
       </div>
-      <div class="meta"><span>Col. San Jerónimo</span><span>420 m²</span><span>Oficinas disponibles por mes</span><span>Valet parking</span></div>
+      <div class="meta hx" style="--d:1.35s"><span>Col. San Jerónimo</span><span><b class="count" data-to="420">420</b>&nbsp;m²</span><span>Oficinas disponibles por mes</span><span>Valet parking</span></div>
     </div>
   </div>
 </header>
 
 <section class="sec concept" id="concepto"><div class="wrap">
-  <h2>Más que un escritorio: una red que trabaja para ti</h2>
+  <h2 class="rv">Más que un escritorio: una red que trabaja para ti</h2>
   <div>
     <p class="lead">The Network Society es un club de negocios con <b>oficinas privadas</b>. Tienes tu espacio fijo para trabajar y recibir clientes, y a tu alrededor una comunidad de brokers, abogados, arquitectos, consultores y empresarios que buscan lo mismo que tú: <b>oportunidades</b>.</p>
     <p class="lead">Aquí las conexiones no se dejan a la suerte: hay eventos por industria, presentaciones entre miembros y un tablero donde se publican necesidades y oportunidades de negocio.</p>
   </div>
 </div>
-<div class="wrap"><div class="verbs">
+<div class="wrap"><div class="verbs stag">
   <div class="verb"><strong>Trabaja.</strong><h3>Tu oficina, lista</h3><p>Oficinas privadas con puerta y escritorios flexibles. Llegas y trabajas, sin construir ni amueblar nada.</p></div>
   <div class="verb"><strong>Conecta.</strong><h3>Gente que suma</h3><p>Una comunidad elegida de profesionales que se refieren clientes entre sí.</p></div>
   <div class="verb"><strong>Cierra.</strong><h3>Imagen que vende</h3><p>Sala de juntas y un lounge para recibir a tus clientes como se merecen.</p></div>
 </div></div></section>
 
 <section class="sec" id="membresias"><div class="wrap">
-  <h2>Elige cómo ser parte</h2>
+  <h2 class="rv">Elige cómo ser parte</h2>
   <p class="lead" style="margin-top:18px">Las oficinas privadas ya se rentan por mes. Los miembros fundadores apartan con precio de preventa.</p>
-  <div class="plans">
+  <div class="plans stag">
     <article class="plan main"><span class="st">Disponible ahora</span><h3>Oficina privada</h3><p>Tu espacio fijo con puerta, para ti y tu equipo, con renta mensual.</p>
       <ul><li>Acceso al lounge y a la sala de juntas</li><li>Eventos de networking de la comunidad</li><li>Valet parking para ti y tus clientes</li></ul>
       <a class="btn" data-wa="oficina" href="#">Preguntar por una oficina</a></article>
@@ -208,28 +268,28 @@ dialog[open] .lbi{animation:lbin .25s var(--out)}
 </div></section>
 
 <section class="sec" id="espacio"><div class="wrap">
-  <h2>Diseñado para trabajar, recibir y conectar</h2>
-  <div class="gal">
+  <h2 class="rv">Diseñado para trabajar, recibir y conectar</h2>
+  <div class="gal stag">
     <button data-full="img/tns-render-1.jpg" data-t="Lounge y área de trabajo"><img src="img/m/tns-render-1.jpg" alt="Lounge con sillones y área de escritorios de The Network Society" loading="lazy" width="543" height="724"></button>
     <button data-full="img/tns-render-2.jpg" data-t="Escritorios compartidos"><img src="img/m/tns-render-2.jpg" alt="Escritorios compartidos con lámparas colgantes" loading="lazy" width="543" height="724"></button>
     <button data-full="img/tns-render-3.jpg" data-t="Business lounge"><img src="img/m/tns-render-3.jpg" alt="Business lounge con plantas y barra de café" loading="lazy" width="543" height="724"></button>
   </div>
   <p class="note">Imágenes ilustrativas generadas con inteligencia artificial para mostrar el concepto. El espacio final puede variar.</p>
 
-  <h2 style="margin-top:clamp(72px,9vw,120px)">Todo en un solo lugar</h2>
-  <div class="inc" id="inc"></div>
+  <h2 class="rv" style="margin-top:clamp(72px,9vw,120px)">Todo en un solo lugar</h2>
+  <div class="inc stag" id="inc"></div>
   <h3 style="margin-top:56px">Hecho para</h3>
-  <ul class="para"><li>Brokers inmobiliarios</li><li>Empresarios</li><li>Abogados y financieros</li><li>Consultores</li><li>Arquitectos</li><li>Agencias de marketing</li></ul>
+  <div class="marq" aria-label="Hecho para: brokers inmobiliarios, empresarios, abogados y financieros, consultores, arquitectos y agencias de marketing"><ul class="para" aria-hidden="true"><li>Brokers inmobiliarios</li><li>Empresarios</li><li>Abogados y financieros</li><li>Consultores</li><li>Arquitectos</li><li>Agencias de marketing</li><li>Brokers inmobiliarios</li><li>Empresarios</li><li>Abogados y financieros</li><li>Consultores</li><li>Arquitectos</li><li>Agencias de marketing</li></ul><ul class="para" aria-hidden="true"><li>Brokers inmobiliarios</li><li>Empresarios</li><li>Abogados y financieros</li><li>Consultores</li><li>Arquitectos</li><li>Agencias de marketing</li><li>Brokers inmobiliarios</li><li>Empresarios</li><li>Abogados y financieros</li><li>Consultores</li><li>Arquitectos</li><li>Agencias de marketing</li></ul></div>
 </div></section>
 
 <section class="sec fund" id="fundador"><div class="wrap">
   <div>
     <span class="pill">Lugares limitados</span>
-    <h2 style="margin-top:22px">Sé miembro fundador</h2>
+    <h2 class="rv" style="margin-top:22px">Sé miembro fundador</h2>
     <p class="lead" style="margin-top:18px">Los primeros miembros apartan su lugar con precio de preventa y forman parte de la comunidad desde el día uno.</p>
     <ol><li>Déjanos tus datos y qué te interesa.</li><li>Te mandamos planes, precios de preventa y fechas por WhatsApp.</li><li>Vienes a conocer el espacio y apartas tu lugar.</li></ol>
   </div>
-  <form id="f" novalidate>
+  <form id="f" class="rv" novalidate>
     <label for="n">Nombre<input id="n" autocomplete="name" placeholder="¿Cómo te llamas?" aria-describedby="ne"></label>
     <p class="err" id="ne" role="alert"></p>
     <div class="two">
@@ -243,9 +303,9 @@ dialog[open] .lbi{animation:lbin .25s var(--out)}
 </div></section>
 
 <section class="sec loc" id="ubicacion"><div class="wrap">
-  <div><h2 class="addr">Calle Dos Oriente <span>103</span></h2>
+  <div><h2 class="addr split" aria-label="Calle Dos Oriente 103"><span class="ln" aria-hidden="true"><span>Calle Dos Oriente</span></span> <span class="ln" aria-hidden="true"><span><span class="gold">103</span></span></span></h2>
     <div><p class="lead">Col. San Jerónimo, León, Guanajuato.</p><p style="margin-top:20px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Calle+Dos+Oriente+103+San+Jer%C3%B3nimo+Le%C3%B3n+Guanajuato" target="_blank" rel="noopener">Cómo llegar</a></p></div></div>
-  <div class="map"><iframe title="Mapa de The Network Society en Calle Dos Oriente 103, San Jerónimo, León" src="https://www.google.com/maps?q=Calle%20Dos%20Oriente%20103%2C%20San%20Jer%C3%B3nimo%2C%20Le%C3%B3n%2C%20Guanajuato&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="map rv"><iframe title="Mapa de The Network Society en Calle Dos Oriente 103, San Jerónimo, León" src="https://www.google.com/maps?q=Calle%20Dos%20Oriente%20103%2C%20San%20Jer%C3%B3nimo%2C%20Le%C3%B3n%2C%20Guanajuato&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></section>
 </main>
 
@@ -276,6 +336,7 @@ const nav=document.getElementById('nav');
 const navObs=new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-80px 0px 0px 0px',threshold:.02});
 navObs.observe(document.querySelector('.hero .wrap'));
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* incluye */
 const ic={
@@ -287,6 +348,18 @@ ne:'<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20a5 
 va:'<path d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5zM7 17v2M17 17v2"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>'};
 const inc=[['of','Oficinas privadas','Tu espacio fijo con puerta, para tu equipo y tus clientes.'],['me','Mesa compartida','Day pass para quien solo necesita un lugar por unas horas.'],['ju','Sala de juntas','Para presentaciones, firmas y reuniones importantes.'],['lo','Business lounge','Recibe a tus clientes en un espacio que da confianza.'],['ne','Eventos de networking','Encuentros por industria para generar negocios.'],['va','Valet parking','Tú y tus clientes llegan sin preocuparse por el estacionamiento.']];
 document.getElementById('inc').innerHTML=inc.map(([k,t,p])=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+/* aparición al hacer scroll */
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);if(e.target.classList.contains('verbs'))e.target.closest('.wrap').classList.add('in')}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.stag,.verbs,.addr').forEach(el=>revObs.observe(el));
+
+/* contador 420 m² */
+const cnt=document.querySelector('.count');
+if(cnt&&!RM){const to=+cnt.dataset.to;cnt.textContent='0';setTimeout(()=>{const t0=performance.now(),d=1600;const f=now=>{const t=Math.min(1,(now-t0)/d),e=1-Math.pow(1-t,4);cnt.textContent=Math.round(to*e);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)},1400)}
+
+/* parallax suave del render */
+const pic=document.querySelector('.hero picture');
+if(!RM&&matchMedia('(min-width:641px)').matches){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,innerHeight);pic.style.transform=`translate3d(0,${(y*.28).toFixed(1)}px,0)`;tk=false})},{passive:true})}
 
 /* visor de renders */
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbt=document.getElementById('lbt');
